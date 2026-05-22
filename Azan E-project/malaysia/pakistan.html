@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAE Tours - Pleasant Tour</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVBAR - Professional */
+        .navbar {
+            background: #0B132B;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: #D4AF37;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 50%;
+            background-color: #D4AF37;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: #0B132B;
+            background-color: #D4AF37;
+            padding: 10px 20px;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .nav-links a:hover::after {
+            width: calc(100% - 30px);
+        }
+
+
+
+        .book-btn {
+            background: #D4AF37;
+            color: #0B132B;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .book-btn:hover {
+            background: #D4AF37;
+            color: #0B132B;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            transform: scale(1.3);
+            background-color: #D4AF37;
+            color: black;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* HAMBURGER MENU */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #D4AF37;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .nav-links.active {
+            display: flex !important;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: #0B132B;
+            padding: 20px 8%;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('../pakistan/pakistanimg/hero.webp');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            background: linear-gradient(90deg, #D4AF37, #FFFFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin: 20px 0;
+        }
+
+        /* ABOUT US - 6/6 Column */
+        .about {
+            padding: 80px 8%;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-content {
+            flex: 6;
+        }
+
+        .about-content h2 {
+            font-size: 40px;
+            color: #0B132B;
+            margin-bottom: 20px;
+        }
+
+        .about-content h2 span {
+            color: #D4AF37;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .about-img {
+            flex: 6;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CITIES CARDS - 3 Card Section */
+        .cities {
+            background: #f8f9fa;
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .cities h2 {
+            font-size: 40px;
+            color: #0B132B;
+            margin-bottom: 50px;
+        }
+
+        .cities h2 span {
+            color: #D4AF37;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .city-card {
+            background: white;
+            width: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-10px);
+            cursor: pointer;
+        }
+
+        .city-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .card-content h3 {
+            color: #0B132B;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: #D4AF37;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0B132B;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 8%;
+        }
+
+        .footer:hover {
+            background: #0B132B;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 8%;
+            cursor: pointer;
+        }
+
+        .footer span {
+            color: #D4AF37;
+        }
+
+        /* PAGE LOADER */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0B132B 0%, #1a1f3a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+        }
+
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(212, 175, 55, 0.2);
+            border-top: 8px solid #D4AF37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader-text {
+            color: #D4AF37;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media(max-width: 768px) {
+
+            .about,
+            .card-container {
+                flex-direction: column;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .loader-spinner {
+                width: 60px;
+                height: 60px;
+                border: 6px solid rgba(212, 175, 55, 0.2);
+                border-top: 6px solid #D4AF37;
+            }
+
+            .loader-text {
+                font-size: 18px;
+            }
+        }
+
+        .footer234 {
+            background: #0f172a;
+            color: #fff;
+            padding: 60px 20px 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container234 {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .row234 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        .footer-col234 {
+            flex: 1 1 220px;
+        }
+
+        .footer-title234 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-title234::after {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background: #38bdf8;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .footer-text234 {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .footer-links234 {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links234 li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links234 a {
+            text-decoration: none;
+            color: #cbd5e1;
+            transition: 0.3s;
+        }
+
+        .footer-links234 a:hover {
+            color: #38bdf8;
+            padding-left: 5px;
+        }
+
+        .social-links234 a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: #1e293b;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .social-links234 a:hover {
+            background: #38bdf8;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom234 {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #334155;
+            padding-top: 15px;
+            font-size: 14px;
+            background-color: white;
+            color: #0f172a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* ✅ Responsive */
+        @media (max-width: 768px) {
+            .row234 {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-title234::after {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+
+
+
+
+
+        /* button */
+        .back-btn-css {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 26px;
+            background: #0f172a;
+            border: 2px solid #3b82f6;
+            border-radius: 50px;
+            color: #3b82f6;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .back-btn-css .arrow {
+            display: inline-block;
+            font-size: 20px;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .back-btn-css::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            transition: left 0.5s ease;
+        }
+
+        .back-btn-css:hover {
+            color: #fff;
+            background: #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6),
+                0 0 40px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .back-btn-css:hover .arrow {
+            transform: translateX(-8px);
+        }
+
+        .back-btn-css:hover::before {
+            left: 100%;
+        }
+
+        .back-btn-css:active {
+            transform: translateY(0px) scale(0.96);
+        }
+         .error678 {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .footer234 {
+    position: relative;
+    z-index: 1;
+  }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Pakistan is in process...</div>
+    </div>
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Pakistan <span>Tour</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#about">about us</a>
+            <a href="#destinations">Destinations</a>
+            <a href="./Pakistanfoam.html" class="book-btn">Book Now</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- 2. HERO -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Pakistan tour with us </h1>
+            <p>Discover the elegance of the Pakistan, where modern luxury meets timeless Arabian heritage.
+                Experience world-class destinations
+            </p>
+            <a href="#destinations" class="book-btn">Explore Packages</a>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT US - 6/6 Column -->
+    <section class="about" id="about">
+
+        <div class="about-content">
+            <h2><span>Pakistan With Us?</span></h2>
+            <p>Pakistan is not just Karachi. We offer you authentic experiences across all provinces. With
+                10+ years of experience, we provide luxury, safety and best price guarantee.</p>
+            <p>Our expert guides, 4-star hotels, and private transport make your journey comfortable. From Hunza
+                to Skardu - we cover it all.</p>
+            <a href="https://web.whatsapp.com/" class="book-btn">Contact on WhatsApp</a>
+        </div>
+        <div class="about-img">
+            <img src="../pakistan/pakistanimg/about.jpg" alt="Sheikh Zayed Mosque">
+        </div>
+    </section>
+
+    <!-- 4. 3 CITIES CARDS -->
+    <section class="cities" id="destinations">
+        <h2>Popular <span>Pakistan Destinations</span></h2>
+        <div class="card-container">
+
+            <!-- Card 1: Dubai -->
+            <a href="../pakistan/muree.html" class="city-card" style="text-decoration: none; color: inherit;">
+                <img src="../pakistan/pakistanimg/muree.jpg" alt="Dubai">
+                <div class="card-content">
+                    <h3>Murree City Tour</h3>
+                    <p>Enjoy cool weather, scenic hills, and vibrant markets in Murree.
+A perfect getaway for relaxation and family fun.</p>
+                    <div class="price">From PKR 24,000</div>
+                </div>
+            </a>
+
+            <!-- Card 2: Abu Dhabi -->
+            <a href="../pakistan/skardu.html" class="city-card" style="text-decoration: none; color: inherit;">
+                <img src="../pakistan/pakistanimg/skardu.webp" alt="Abu Dhabi">
+                <div class="card-content">
+                    <h3>Skardu Tour</h3>
+                    <p>Explore the land of mighty peaks and crystal-clear lakes in Skardu.
+An ideal destination for nature lovers and thrill seekers alike.</p>
+                    <div class="price">From PKR 21,500</div>
+                </div>
+            </a>
+
+            <!-- Card 3: Ras Al Khaimah -->
+            <a href="../pakistan/hunza.html" class="city-card" style="text-decoration: none; color: inherit;">
+                <img src="../pakistan/pakistanimg/hunza..jpg" alt="Ras Al Khaimah">
+                <div class="card-content">
+                    <h3>Hunza Tour</h3>
+                    <p>Discover the magical landscapes of Hunza with its majestic mountains and rich culture.
+A journey that blends adventure, history, and unforgettable views</p>
+                    <div class="price">From PKR 23,500</div>
+                </div>
+            </a>
+            <!-- Card 4: Ras Al Khaimah -->
+            <a href="../pakistan/kashmir.html" class="city-card" style="text-decoration: none; color: inherit;">
+                <img src="../pakistan/pakistanimg/kashmir.webp" alt="Ras Al Khaimah">
+                <div class="card-content">
+                    <h3>Kashmir Tour</h3>
+                    <p>Experience the breathtaking beauty of lush green valleys and sparkling rivers in Kashmir.
+A perfect escape into nature’s paradise filled with peace and serenity</p>
+                    <div class="price">From PKR 25,000</div>
+                </div>
+            </a>
+            <!-- Card 5: Ras Al Khaimah -->
+            <a href="../pakistan/fairymeadows.html" class="city-card" style="text-decoration: none; color: inherit;">
+                <img src="../pakistan/pakistanimg/fairymeadows.jpg" alt="Ras Al Khaimah">
+                <div class="card-content">
+                    <h3>Fairy Meadows Tour</h3>
+                    <p>Step into a dreamland surrounded by lush meadows and the stunning Nanga Parbat.
+A peaceful retreat where nature feels truly magical and untouched.</p>
+                    <div class="price">From PKR 28,000</div>
+                </div>
+            </a>
+            <!-- Card 6: Ras Al Khaimah -->
+            <a href="../pakistan/gilgit.html" class="city-card" style="text-decoration: none; color: inherit;">
+                <img src="../pakistan/pakistanimg/gilgit.webp" alt="Ras Al Khaimah">
+                <div class="card-content">
+                    <h3>Gilgit Tour</h3>
+                    <p>Discover the breathtaking beauty of Gilgit with its stunning mountain views and rich cultural heritage.
+A perfect blend of adventure and relaxation for an unforgettable experience.</p>
+                    <div class="price">From PKR 30,000</div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+    <footer class="footer234">
+        <div class="container234">
+
+            <div class="row234">
+
+                <!-- About -->
+                <div class="footer-col234">
+                    <h4 class="footer-title234">Pleasant Tour</h4>
+                    <p class="footer-text234">
+                        Explore the beauty of northern areas with us. We provide the best tour packages with comfort and
+                        style.
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div class="footer-col234">
+                    <h4 class="footer-title234">Quick Links</h4>
+                    <ul class="footer-links234">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+
+                        <li><a href="./pakistanlocation.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-col234">
+                    <h4 class="footer-title234">Services</h4>
+                    <ul class="footer-links234">
+                        <li><a href="#"> ransportation</a></li>
+                        <li><a href="#">Hotel Booking</a></li>
+                        <li><a href="#">Guided Tours</a></li>
+                        <li><a href="#">Visa Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div class="footer-col234">
+                    <h4 class="footer-title234">Follow Us</h4>
+                    <div class="social-links234">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://web.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+            </div>
+            <a href="../index.html" class="back-btn-css ">
+                <span class="arrow">←</span>
+                <span>Back to Home</span>
+            </a>
+
+            <div class="footer-bottom234">
+                <p>© 2026 Pleasant Tour | All Rights Reserved</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+    <script>
+        $(document).ready(function () {
+            // Hide loader after 3.5 seconds
+            setTimeout(function () {
+                $('#pageLoader').fadeOut(500, function () {
+                    $(this).remove();
+                });
+            }, 3000);
+
+            // Hamburger menu toggle
+            $('#hamburger').click(function () {
+                $(this).toggleClass('active');
+                $('.nav-links').toggleClass('active');
+            });
+
+            // Close menu when a link is clicked
+            $('.nav-links a').click(function () {
+                $('#hamburger').removeClass('active');
+                $('.nav-links').removeClass('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

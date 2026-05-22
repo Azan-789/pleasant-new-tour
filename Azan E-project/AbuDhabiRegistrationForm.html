@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murree Tour Registration | Pleasant Tours</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            left: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(30px, 30px)
+            }
+        }
+
+        /* FORM CONTAINER */
+        .form-container {
+            width: 100%;
+            max-width: 650px;
+            padding: 35px 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 8px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ddd;
+            font-size: 13px;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        /* FORM GROUP */
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 12px;
+            color: #ffd700;
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        label {
+            font-size: 13px;
+            color: #e0e0e0;
+            width: 32%;
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            width: 68%;
+            padding: 12px 12px 12px 38px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        input.error {
+            border-color: #ff4757;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            25% {
+                transform: translateX(-5px)
+            }
+
+            75% {
+                transform: translateX(5px)
+            }
+        }
+
+        /* BUTTON */
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #1a1a1a;
+            margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        /* PAYMENT PANEL */
+        .payment-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: #ffffff;
+            padding: 30px;
+            transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            overflow-y: auto;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-panel.active {
+            right: 0;
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .payment-panel h3 {
+            color: #203a43;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .close {
+            cursor: pointer;
+            font-size: 24px;
+            color: #999;
+            transition: 0.3s;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            background: #f5f5f5;
+            color: #ff4757;
+            transform: rotate(90deg);
+        }
+
+        .tour-info {
+            background: linear-gradient(135deg, #0f2027, #203a43);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .tour-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .tour-info i {
+            color: #ffd700;
+            margin-right: 8px;
+        }
+
+        /* PRICE BOX */
+        .price-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .price-box .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-box .amount {
+            font-size: 32px;
+            color: #28a745;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .price-box .amount span {
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* PAYMENT FORM */
+        .payment-panel .form-group {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .payment-panel label {
+            color: #333;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 6px;
+            width: 100%;
+        }
+
+        .payment-panel input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .payment-panel input:focus {
+            border-color: #203a43;
+            background: white;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .card-icons i {
+            font-size: 28px;
+            color: #ccc;
+            transition: 0.3s;
+        }
+
+        .card-icons i.active {
+            color: #203a43;
+        }
+
+        /* PAY BUTTON */
+        .pay-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            margin-top: 15px;
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.5);
+        }
+
+        .pay-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secure-badge {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .secure-badge i {
+            color: #28a745;
+            margin-right: 5px;
+        }
+
+        /* OVERLAY */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 998;
+        }
+
+        /* TOP CLOSE */
+        .top-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #ffd700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .top-close:hover {
+            color: #ff4757;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .form-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-group i {
+                top: 38px;
+            }
+
+            label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+
+            input,
+            select {
+                width: 100%;
+            }
+
+            .payment-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <a href="./abudhabi.html"><span class="top-close"><i class="fas fa-times"></i></span></a>
+        <h2>Abu Dhabi Tour</h2>
+
+
+        <div class="form-group">
+
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+
+            <label>Father Name</label>
+            <input type="text" id="fname" placeholder="Father's name">
+        </div>
+
+        <div class="form-group">
+
+            <label>Phone</label>
+            <input type="text" id="phone" placeholder="03XX-XXXXXXX" maxlength="11">
+        </div>
+
+        <div class="form-group">
+
+            <label>CNIC</label>
+            <input type="text" id="cnic" placeholder="123xx-xxxxxxx-x" maxlength="15">
+        </div>
+
+        <div class="form-group">
+
+            <label>No. of Persons</label>
+            <input type="number" id="persons" min="1" max="20" value="1">
+        </div>
+
+        <button class="book-btn" id="bookBtn">
+            Book Tour Now
+        </button>
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- PAYMENT PANEL -->
+    <div class="payment-panel">
+        <div class="payment-header">
+            <h3> Secure Payment</h3>
+            <span class="close"></span>
+        </div>
+
+        <div class="tour-info">
+            <p><b>Abu Dhabi Tour </b></p>
+            <p>5 Days 4 Night</p>
+            <p>Departure: Every Weekend</p>
+        </div>
+
+        <div class="price-box">
+            <div class="label">Total Amount</div>
+            <div class="amount"><span>PKR</span> <span id="totalPrice">0</span></div>
+        </div>
+
+        <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" id="card" maxlength="16" placeholder="1234 5678 9012 3456"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            <div class="card-icons">
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label> Expiry Date</label>
+            <input type="text" id="exp" maxlength="5" placeholder="MM/YY">
+        </div>
+
+        <div class="form-group">
+            <label>CVV</label>
+            <input type="text" id="cvv" maxlength="3" placeholder="123"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <button class="pay-btn" id="payBtn">
+            Pay & Confirm Booking
+        </button>
+
+        <div class="secure-badge">
+            Your payment info is secure & encrypted
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            let pricePerPerson = 144000;
+
+            // Format CNIC automatically
+            $("#cnic").on('input', function () {
+                let value = $(this).val().replace(/-/g, '');
+                if (value.length > 5 && value.length <= 12) {
+                    value = value.slice(0, 5) + '-' + value.slice(5);
+                } else if (value.length > 12) {
+                    value = value.slice(0, 5) + '-' + value.slice(5, 12) + '-' + value.slice(12, 13);
+                }
+                $(this).val(value);
+            });
+
+            // Format phone
+            $("#phone").on('input', function () {
+                $(this).val($(this).val().replace(/[^0-9]/g, ''));
+            });
+
+            // Format expiry MM/YY
+            $("#exp").on('input', function () {
+                let value = $(this).val().replace(/\//g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                }
+                $(this).val(value);
+            });
+
+            $("#bookBtn").click(function () {
+                let name = $("#name").val().trim();
+                let fname = $("#fname").val().trim();
+                let phone = $("#phone").val().trim();
+                let cnic = $("#cnic").val().trim();
+                let persons = $("#persons").val();
+
+                // Validation
+                if (name == "" || fname == "" || phone == "" || cnic == "") {
+                    alert("Please fill all required fields!");
+                    return;
+                }
+
+                if (phone.length != 11) {
+                    alert(" Phone number must be 11 digits!");
+                    $("#phone").addClass('error').focus();
+                    setTimeout(() => $("#phone").removeClass('error'), 300);
+                    return;
+                }
+
+                if (cnic.length != 15) {
+                    alert(" CNIC format: 12345-1234567-1");
+                    $("#cnic").addClass('error').focus();
+                    setTimeout(() => $("#cnic").removeClass('error'), 300);
+                    return;
+                }
+
+                if (persons < 1 || persons > 20) {
+                    alert("Persons must be between 1 to 20!");
+                    return;
+                }
+
+                let total = persons * pricePerPerson;
+                $("#totalPrice").text(total.toLocaleString());
+
+                $(".payment-panel").addClass("active");
+                $(".overlay").fadeIn();
+            });
+
+            $(".close, .overlay").click(function () {
+                $(".payment-panel").removeClass("active");
+                $(".overlay").fadeOut();
+            });
+
+            $("#payBtn").click(function () {
+                let card = $("#card").val().trim();
+                let exp = $("#exp").val().trim();
+                let cvv = $("#cvv").val().trim();
+
+                // Card validation - 16 digits exact
+                let cardRegex = /^\d{16}$/;
+                if (!cardRegex.test(card)) {
+                    alert(" Card number must be exactly 16 digits!");
+                    $("#card").addClass('error').focus();
+                    setTimeout(() => $("#card").removeClass('error'), 300);
+                    return;
+                }
+
+                // Expiry validation MM/YY
+                let expRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+                if (!expRegex.test(exp)) {
+                    alert(" Expiry format: MM/YY (e.g. 08/27)");
+                    $("#exp").addClass('error').focus();
+                    setTimeout(() => $("#exp").removeClass('error'), 300);
+                    return;
+                }
+
+                // CVV validation
+                if (cvv.length != 3) {
+                    alert(" CVV must be 3 digits!");
+                    $("#cvv").addClass('error').focus();
+                    setTimeout(() => $("#cvv").removeClass('error'), 300);
+                    return;
+                }
+
+                // Success
+                $(this).html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+                $(this).prop('disabled', true);
+
+                setTimeout(() => {
+                    alert("✅ Payment Successful!\n\nTour Booked for Murree!\nConfirmation sent to your email.");
+
+                    $(".payment-panel").removeClass("active");
+                    $(".overlay").fadeOut();
+                    $("input").val("");
+                    $("#persons").val("1");
+                    $("#payBtn").html('<i class="fas fa-shield-alt"></i> Pay & Confirm Booking').prop('disabled', false);
+                }, 1500);
+            });
+
+            $(".top-close").click(function (e) {
+                e.preventDefault();
+                window.history.back();
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pleasant Tour booing foam</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#0f0f0f; /* black */
+  color:#fff;
+}
+
+.container{
+  max-width:500px;
+  margin:50px auto;
+  background:#1a1a1a; /* dark card */
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(255,140,0,0.2);
+}
+
+h2{
+  text-align:center;
+  color:#ff8c00; /* orange */
+}
+
+.row{
+  display:flex;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+.row label{
+  width:40%;
+  color:#ddd;
+}
+
+.row input,
+.row select{
+  width:60%;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #333;
+  background:#000;
+  color:#fff;
+}
+
+.row input:focus,
+.row select:focus{
+  outline:none;
+  border-color:#ff8c00;
+  box-shadow:0 0 5px #ff8c00;
+}
+
+.error{
+  width:100%;
+  color:#ff4d4d;
+  font-size:12px;
+}
+
+/* BUTTONS */
+button{
+  padding:10px;
+  background:#ff8c00;
+  color:#000;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ffa733;
+  transform:translateY(-2px);
+}
+
+/* PAYMENT PANEL */
+#paymentPanel{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:350px;
+  height:100%;
+  background:#111;
+  color:#fff;
+  transition:0.4s;
+  padding:20px;
+  box-shadow:-5px 0 20px rgba(255,140,0,0.3);
+}
+
+#paymentPanel.active{
+  right:0;
+}
+
+#paymentPanel h3{
+  color:#ff8c00;
+}
+
+#paymentPanel input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:5px;
+  border:1px solid #333;
+  background:#000;
+  color:#fff;
+}
+
+#paymentPanel input:focus{
+  border-color:#ff8c00;
+  box-shadow:0 0 5px #ff8c00;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .row{
+    flex-direction:column;
+  }
+  .row label,
+  .row input,
+  .row select{
+    width:100%;
+  }
+}
+
+/* button*/
+/* BACK BUTTON */
+.backBtn{
+  position:absolute;
+  top:15px;
+  left:15px;
+  width:40px;
+  height:40px;
+  background:#0b1f3a; /* navy */
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+/* HOVER ANIMATION */
+.backBtn:hover{
+  background:#ff8c00; /* orange */
+  transform:rotate(180deg) scale(1.1);
+}
+
+/* CLICK EFFECT */
+.backBtn:active{
+  transform:scale(0.9);
+}
+
+/* IMPORTANT: container position */
+.container{
+  position:relative;
+}
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <a href="./index.html"><div class="backBtn">✕</div> </a>
+<h2>Booking</h2>
+
+<form id="bookingForm">
+
+<div class="row">
+<label>Name</label>
+<input type="text" id="name">
+<small class="error"></small>
+</div>
+
+<div class="row">
+<label>CNIC</label>
+<input type="text" id="cnic">
+<small class="error"></small>
+</div>
+
+<div class="row">
+<label>Email</label>
+<input type="email" id="email">
+<small class="error"></small>
+</div>
+
+<!-- COUNTRY -->
+<div class="row">
+<label>Country</label>
+<select id="country">
+<option value="">Select</option>
+<option value="pakistan">Pakistan</option>
+<option value="uae">UAE</option>
+<option value="malaysia">Malaysia</option>
+</select>
+<small class="error"></small>
+</div>
+
+<!-- DESTINATION -->
+<div class="row">
+<label>Destination</label>
+<select id="destination">
+<option value="">Select</option>
+</select>
+<small class="error"></small>
+</div>
+
+<div class="row">
+<label>Persons</label>
+<input type="number" id="persons" value="1">
+<small class="error"></small>
+</div>
+
+<button type="button" id="payBtn">Pay Now</button>
+<button type="submit">Register</button>
+
+</form>
+</div>
+
+<!-- PAYMENT PANEL -->
+<div id="paymentPanel">
+<h3>Payment</h3>
+
+<p>Name: <span id="pName"></span></p>
+<p>Country: <span id="pCountry"></span></p>
+<p>Destination: <span id="pDest"></span></p>
+<p>Total: <span id="pTotal"></span></p>
+
+<input type="text" id="debit" placeholder="Debit 16 digits">
+
+
+<button id="confirmPay">Confirm</button>
+<button id="closePanel">Close</button>
+</div>
+
+<script>
+$(document).ready(function(){
+
+let isPaid = false;
+
+/* DATA */
+const data = {
+  pakistan: [
+    {name:"Skardu",price:21500},
+    {name:"Hunza",price:23500},
+    {name:"Kashmir",price:25000},
+    {name:"Murree",price:24000},
+    {name:"gilgit",price:30000},
+    {name:"Fairy Meadows",price:28000},
+    
+  ],
+  uae: [
+    {name:"Dubai",price:180000},
+    {name:"Abu Dhabi",price:144000},
+    {name:"Saudi Arabia",price:190000}
+  ],
+  malaysia: [
+    {name:"Goerge Town",price:230000},
+    {name:"Johor Bahru",price:220000},
+    {name:"Kuala Lumpur",price:270000},
+  ]
+};
+
+/* COUNTRY CHANGE */
+$("#country").change(function(){
+  let c = $(this).val();
+  let d = $("#destination");
+
+  d.html('<option value="">Select</option>');
+
+  if(c){
+    data[c].forEach(function(item){
+      d.append(`<option value="${item.price}">${item.name}</option>`);
+    });
+  }
+});
+
+/* VALIDATION */
+function validate(){
+  let valid = true;
+  $(".error").text("");
+
+  if($("#name").val()==""){
+    $("#name").next().text("Required"); valid=false;
+  }
+
+  if(!/^[0-9]{13}$/.test($("#cnic").val())){
+    $("#cnic").next().text("13 digits"); valid=false;
+  }
+
+  if($("#country").val()==""){
+    $("#country").next().text("Select country"); valid=false;
+  }
+
+  if($("#destination").val()==""){
+    $("#destination").next().text("Select destination"); valid=false;
+  }
+
+  return valid;
+}
+
+/* PAY */
+$("#payBtn").click(function(){
+
+  if(!validate()) return;
+
+  let total = $("#destination").val() * $("#persons").val();
+
+  $("#pName").text($("#name").val());
+  $("#pCountry").text($("#country option:selected").text());
+  $("#pDest").text($("#destination option:selected").text());
+  $("#pTotal").text(total);
+
+  $("#paymentPanel").addClass("active");
+});
+
+/* CONFIRM */
+$("#confirmPay").click(function(){
+
+  if(!/^[0-9]{16}$/.test($("#debit").val()) ||
+     !/^[0-9]{16}$/.test($("#credit").val())){
+    alert("Card must be 16 digits");
+    return;
+  }
+
+  isPaid = true;
+  alert("Payment Done");
+  $("#paymentPanel").removeClass("active");
+});
+
+/* SUBMIT */
+$("#bookingForm").submit(function(e){
+  e.preventDefault();
+
+  if(!validate()) return;
+
+  if(!isPaid){
+    alert("Pay first");
+    return;
+  }
+
+  alert("Booking Successful");
+});
+
+$("#closePanel").click(function(){
+  $("#paymentPanel").removeClass("active");
+});
+
+});
+</script>
+
+</body>
+</html>

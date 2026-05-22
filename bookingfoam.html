@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>booking form</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#0a0f1c; /* deep navy/black */
+  color:#ffffff;
+}
+
+/* CONTAINER */
+.container{
+  max-width:500px;
+  margin:50px auto;
+  background:#111827; /* dark navy */
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(255,140,0,0.15);
+  position:relative;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#ff8c00; /* orange */
+}
+
+/* FORM ROW */
+.row{
+  display:flex;
+  align-items:center;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+.row label{
+  width:40%;
+  font-weight:500;
+  color:#cbd5e1; /* soft white */
+}
+
+.row input,
+.row select{
+  width:60%;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #1f2937;
+  background:#020617; /* black */
+  color:#ffffff;
+}
+
+/* INPUT FOCUS */
+.row input:focus,
+.row select:focus{
+  outline:none;
+  border-color:#ff8c00;
+  box-shadow:0 0 6px rgba(255,140,0,0.5);
+}
+
+/* ERROR */
+.error{
+  width:100%;
+  color:#ff4d4d;
+  font-size:12px;
+}
+
+/* BUTTONS */
+.btns{
+  display:flex;
+  justify-content:space-between;
+  margin-top:15px;
+}
+
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:6px;
+  background:#0b1f3a; /* navy */
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff8c00; /* orange */
+  transform:translateY(-2px);
+}
+
+button:active{
+  transform:scale(0.95);
+}
+
+/* PAYMENT PANEL */
+#paymentPanel{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:350px;
+  height:100%;
+  background:#020617; /* black */
+  color:#ffffff;
+  transition:0.4s;
+  padding:20px;
+  box-shadow:-5px 0 20px rgba(255,140,0,0.2);
+}
+
+#paymentPanel.active{
+  right:0;
+}
+
+#paymentPanel h3{
+  color:#ff8c00;
+}
+
+.paymentBox p{
+  color:#e2e8f0;
+}
+
+/* PAYMENT INPUTS */
+.paymentBox input{
+  width:100%;
+  margin:8px 0;
+  padding:10px;
+  border-radius:5px;
+  border:1px solid #1f2937;
+  background:#111827;
+  color:#fff;
+}
+
+.paymentBox input:focus{
+  outline:none;
+  border-color:#ff8c00;
+  box-shadow:0 0 5px rgba(255,140,0,0.5);
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .row{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .row label,
+  .row input,
+  .row select{
+    width:100%;
+  }
+}
+
+
+
+
+
+/* BACK BUTTON */
+.backBtn{
+  position:absolute;
+  top:15px;
+  left:15px;
+  width:40px;
+  height:40px;
+  background:#0b1f3a; /* navy */
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+/* HOVER ANIMATION */
+.backBtn:hover{
+  background:#ff8c00; /* orange */
+  transform:rotate(180deg) scale(1.1);
+}
+
+/* CLICK EFFECT */
+.backBtn:active{
+  transform:scale(0.9);
+}
+
+/* IMPORTANT: container position */
+.container{
+  position:relative;
+}
+</style>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <a href="./Indexes/UAE.html"><div class="backBtn">✕</div> </a>
+  <h2>UAE Tour Booking</h2>
+
+  <form id="bookingForm">
+
+    <div class="row">
+      <label>Full Name</label>
+      <input type="text" id="name">
+      <small class="error"></small>
+    </div>
+
+    <div class="row">
+      <label>CNIC</label>
+      <input type="text" id="cnic" placeholder="13 digits">
+      <small class="error"></small>
+    </div>
+
+    <div class="row">
+      <label>Email</label>
+      <input type="email" id="email">
+      <small class="error"></small>
+    </div>
+
+    <div class="row">
+      <label>Destination</label>
+      <select id="destination">
+        <option value="">Select</option>
+        <option value="180000">Dubai</option>
+        <option value="144000">Abu Dhabi</option>
+        
+        <option value="190000">Saudi Arabia</option>
+      </select>
+      <small class="error"></small>
+    </div>
+
+    <div class="row">
+      <label>Persons</label>
+      <input type="number" id="persons" min="1" value="1">
+      <small class="error"></small>
+    </div>
+
+    <div class="btns">
+      <button type="button" id="payBtn">Pay Now</button>
+      <a href="./index.html"><button type="button" id="backBtn">Back </button> </a>
+      <button type="submit">Register</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Payment Panel -->
+<div id="paymentPanel">
+  <div class="paymentBox">
+    <h3>Payment Details</h3>
+
+    <p>Name: <span id="pName"></span></p>
+    <p>CNIC: <span id="pCnic"></span></p>
+    <p>Destination: <span id="pDest"></span></p>
+    <p>Persons: <span id="pPersons"></span></p>
+    <p>Total: Rs <span id="pTotal"></span></p>
+
+    <input type="text" id="debit" placeholder="Debit Card Number">
+    <small class="error"></small>
+
+    
+    
+
+    <button id="confirmPay">Confirm Payment</button>
+    <button id="closePanel">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    $(document).ready(function(){
+
+  let isPaid = false;
+
+  function showError(input, message){
+    input.next(".error").text(message);
+  }
+
+  function clearErrors(){
+    $(".error").text("");
+  }
+
+  function validateForm(){
+    let valid = true;
+    clearErrors();
+
+    let name = $("#name");
+    let cnic = $("#cnic");
+    let email = $("#email");
+    let dest = $("#destination");
+    let persons = $("#persons");
+
+    if(name.val().trim() === ""){
+      showError(name, "Name is required");
+      valid = false;
+    }
+
+    if(!/^[0-9]{13}$/.test(cnic.val())){
+      showError(cnic, "CNIC must be 13 digits");
+      valid = false;
+    }
+
+    if(!/^\S+@\S+\.\S+$/.test(email.val())){
+      showError(email, "Invalid email");
+      valid = false;
+    }
+
+    if(dest.val() === ""){
+      showError(dest, "Select destination");
+      valid = false;
+    }
+
+    if(persons.val() <= 0){
+      showError(persons, "Enter valid persons");
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  $("#payBtn").click(function(){
+
+    if(!validateForm()) return;
+
+    let price = $("#destination").val();
+    let persons = $("#persons").val();
+    let total = price * persons;
+
+    $("#pName").text($("#name").val());
+    $("#pCnic").text($("#cnic").val());
+    $("#pDest").text($("#destination option:selected").text());
+    $("#pPersons").text(persons);
+    $("#pTotal").text(total);
+
+    $("#paymentPanel").addClass("active");
+  });
+
+  $("#confirmPay").click(function(){
+
+    let debit = $("#debit");
+    let credit = $("#credit");
+    let valid = true;
+
+    $(".paymentBox .error").text("");
+
+    if(!/^[0-9]{16}$/.test(debit.val())){
+      debit.next(".error").text("Debit card must be 16 digits");
+      valid = false;
+    }
+
+    if(!/^[0-9]{16}$/.test(credit.val())){
+      credit.next(".error").text("Credit card must be 16 digits");
+      valid = false;
+    }
+
+    if(valid){
+      alert("Payment Successful!");
+      isPaid = true;
+      $("#paymentPanel").removeClass("active");
+    }
+  });
+
+  $("#closePanel").click(function(){
+    $("#paymentPanel").removeClass("active");
+  });
+
+  $("#bookingForm").submit(function(e){
+    e.preventDefault();
+
+    if(!validateForm()) return;
+
+    if(!isPaid){
+      alert("Please complete payment first!");
+      return;
+    }
+
+    alert("Registration Successful!");
+  });
+
+});
+</script>
+</body>
+</html>

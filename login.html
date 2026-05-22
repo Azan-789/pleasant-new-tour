@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pleasant Tour | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top,#0f2027,#203a43,#000);
+    overflow:hidden;
+}
+
+/* glow background */
+body::before{
+    content:'';
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#00ffcc33,#ff00cc22,transparent);
+    filter:blur(90px);
+}
+
+/* MAIN CONTAINER */
+.card{
+    width:60%;
+    height:70vh;
+    max-width:650px;
+    min-width:320px;
+
+    padding:50px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    position:relative;
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(12px);
+    overflow:hidden;
+}
+
+/* animated border */
+.card::before{
+    content:'';
+    position:absolute;
+    inset:-50%;
+    background:conic-gradient(#FF8C00,#000000,#FF8C00);
+    animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+.card::after{
+    content:'';
+    position:absolute;
+    inset:3px;
+    background:#000;
+    border-radius:15px;
+}
+
+.content{
+    position:relative;
+    z-index:2;
+    width:100%;
+}
+
+h2{
+    text-align:center;
+    color:#FF8C00;
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.inputBox{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#111;
+    color:#fff;
+    outline:none;
+}
+
+input:focus{
+    box-shadow:0 0 10px #00ffcc;
+}
+
+.error{
+    color:#ff4d4d;
+    font-size:12px;
+    margin-top:5px;
+    display:block;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#FF8C00,#000000);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    opacity:0.6;
+    transition:0.3s;
+}
+
+button.active{opacity:1;}
+
+p{
+    text-align:center;
+    margin-top:20px;
+    color:#ccc;
+}
+
+a{color:#FF8C00;text-decoration:none;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .card{
+        width:85%;
+        height:auto;
+        padding:35px;
+    }
+}
+/* make card relative for positioning */
+.card{
+    position:relative;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+
+    padding:10px 20px;
+    border-radius:8px;
+    border:1px solid rgba(0,255,204,0.4);
+
+    background:transparent;
+    color:#00ffcc;
+    font-size:14px;
+    font-weight:500;
+    width: 20%;
+    margin-right: 200%;
+    cursor:pointer;
+    overflow:hidden;
+
+    transition:0.3s ease;
+}
+
+/* sliding effect layer */
+.back-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    color: white;
+
+    background:linear-gradient(90deg,#001f3f,#FF8C00);
+
+    transition:0.4s ease;
+    z-index:0;
+}
+
+/* text above animation */
+.back-btn span{
+    position:relative;
+    z-index:1;
+}
+
+/* hover effect */
+.back-btn:hover::before{
+    left:0;
+}
+
+.back-btn:hover{
+    color:#000;
+    box-shadow:0 0 12px #00ffcc;
+}
+
+/* click effect */
+.back-btn:active{
+    transform:scale(0.95);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .back-btn{
+        top:15px;
+        left:15px;
+        padding:8px 16px;
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    
+<div class="content">
+    <a href="./index.html"><button class="back-btn" onclick="history.back()">
+    <span>← Back</span>
+</button> </a>
+
+<h2>Login</h2>
+
+<div class="inputBox">
+<input type="email" id="email" placeholder="Enter Email">
+<span class="error" id="emailErr"></span>
+</div>
+
+<div class="inputBox">
+<input type="password" id="password" placeholder="Enter Password">
+<span class="error" id="passErr"></span>
+</div>
+
+<button id="loginBtn" disabled>Login</button>
+
+<p>Don’t have account? <a href="signup.html">Sign Up</a></p>
+
+</div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    const email = $("#email");
+    const password = $("#password");
+    const btn = $("#loginBtn");
+
+    function validate(){
+        let valid = true;
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if(!emailPattern.test(email.val())){
+            $("#emailErr").text("Enter valid email");
+            valid = false;
+        } else $("#emailErr").text("");
+
+        if(password.val().length < 6){
+            $("#passErr").text("Min 6 characters required");
+            valid = false;
+        } else $("#passErr").text("");
+
+        btn.prop("disabled", !valid);
+        btn.toggleClass("active", valid);
+    }
+
+    email.on("input", validate);
+    password.on("input", validate);
+
+});
+</script>
+
+</body>
+</html>
